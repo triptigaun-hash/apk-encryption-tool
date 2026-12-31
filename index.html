@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>APK Shield — AES-256 Encryption</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="nav">
+      <a class="brand" href="#" aria-label="APK Shield home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10M6 10h12v10H6z"/><path d="M12 14v3"/></svg>
+        </span>
+        <span>APK <strong>Shield</strong></span>
+      </a>
+      <a class="github-link" href="https://github.com/triptigaun-hash/apk-encryption-tool" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.22.48-2.69-.94-2.69-.94-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.58.82-2.14-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.32c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.14 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.15c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        GitHub
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> Secure APK protection</div>
+        <h1>Protect your APK with<br /><span>AES-256 encryption</span></h1>
+        <p>Encrypt APK files locally in your browser. Your file never leaves your device.</p>
+      </section>
+
+      <section class="panel" id="uploadPanel">
+        <div class="dropzone" id="dropzone">
+          <input id="fileInput" type="file" accept=".apk,application/vnd.android.package-archive" />
+          <label for="fileInput" class="drop-label">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4h14v-4"/></svg>
+            </span>
+            <span class="drop-copy">
+              <strong id="fileTitle">Drop your APK here</strong>
+              <small id="fileMeta">or click to browse · APK files only</small>
+            </span>
+            <span class="browse">Browse</span>
+          </label>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap" aria-live="polite">
+          <div class="progress-top"><span id="progressLabel">Preparing encryption...</span><strong id="progressValue">0%</strong></div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+        <p class="error-message" id="errorMessage" role="alert" hidden></p>
+
+        <div class="result" id="result">
+          <div class="result-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          </div>
+          <div>
+            <strong>Encryption complete</strong>
+            <small id="resultMeta"></small>
+          </div>
+          <button id="downloadKey" class="secondary" type="button">Save key</button>
+          <button id="downloadEncrypted" class="primary" type="button">Download .encrypted</button>
+        </div>
+
+        <div class="notice" id="notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/></svg>
+          <span><strong>Important:</strong> this tool encrypts the APK file itself. It does not create an installable APK or preserve Android signature validity. Keep the encryption key safe; it cannot be recovered.</span>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Protection features">
+        <article><span>🔒</span><div><strong>AES-256-GCM</strong><small>Authenticated encryption</small></div></article>
+        <article><span>🔑</span><div><strong>Unique key</strong><small>Generated for every file</small></div></article>
+        <article><span>🛡️</span><div><strong>Private by design</strong><small>Processing stays in browser</small></div></article>
+        <article><span>⚡</span><div><strong>Fast processing</strong><small>Instant local turnaround</small></div></article>
+      </section>
+    </main>
+
+    <footer>
+      <span>APK Shield</span>
+      <span>Client-side • No uploads • No tracking</span>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
